@@ -361,6 +361,16 @@ cd MyInterviewer
 
 ---
 
+# Testing & Performance – MyInterviewer
+
+- Achieved **78.32% statement coverage** and **79.06% line coverage** across backend tests using Jest.
+- Implemented **68 automated tests across 8 test suites**, with all tests passing.
+- Conducted load testing with up to **100 concurrent virtual users**, recording 100% request success and 0% errors across tested scenarios.
+- Achieved **173.1 ms P95 latency** for authenticated interview retrieval at 100 concurrent users.
+- Evaluated API performance across authentication, database operations and password hashing.
+
+---
+
 # Future Vision
 
 The goal of AI Interviewer is to evolve from a simple interview-practice application into a **personalized AI interview preparation platform**.
