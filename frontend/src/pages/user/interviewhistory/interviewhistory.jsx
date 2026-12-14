@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./interviewHistory.css";
+import "./interviewhistory.css";
 
 function InterviewHistory() {
   const navigate = useNavigate();
