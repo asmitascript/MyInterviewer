@@ -1,0 +1,46 @@
+[
+  {
+    "phase": "Idle (baseline)",
+    "samples": 4,
+    "avg proc CPU %": 0,
+    "peak proc CPU %": 0,
+    "avg system CPU %": 3.5,
+    "peak system CPU %": 7.2,
+    "start RSS MB": 121,
+    "peak RSS MB": 121,
+    "peak heap MB": 36
+  },
+  {
+    "phase": "GET /auth/me",
+    "samples": 15,
+    "avg proc CPU %": 113.7,
+    "peak proc CPU %": 152.3,
+    "avg system CPU %": 11.9,
+    "peak system CPU %": 18.1,
+    "start RSS MB": 154,
+    "peak RSS MB": 287,
+    "peak heap MB": 151
+  },
+  {
+    "phase": "GET /api/interview/:id",
+    "samples": 15,
+    "avg proc CPU %": 111,
+    "peak proc CPU %": 133.5,
+    "avg system CPU %": 12.4,
+    "peak system CPU %": 18.9,
+    "start RSS MB": 166,
+    "peak RSS MB": 339,
+    "peak heap MB": 174
+  },
+  {
+    "phase": "POST /auth/login",
+    "samples": 15,
+    "avg proc CPU %": 412.6,
+    "peak proc CPU %": 438.8,
+    "avg system CPU %": 27.1,
+    "peak system CPU %": 29.6,
+    "start RSS MB": 345,
+    "peak RSS MB": 346,
+    "peak heap MB": 172
+  }
+]
