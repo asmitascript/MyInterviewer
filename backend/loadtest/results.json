@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "GET / (health)",
+    "users": 50,
+    "requests": 63050,
+    "req/sec": 6306,
+    "avg ms": 7.9,
+    "p95 ms": 11,
+    "p99 ms": 13.1,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "GET / (health)",
+    "users": 100,
+    "requests": 70122,
+    "req/sec": 7013,
+    "avg ms": 14.3,
+    "p95 ms": 15.9,
+    "p99 ms": 17.8,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "GET /auth/me (auth + DB)",
+    "users": 50,
+    "requests": 10800,
+    "req/sec": 1080,
+    "avg ms": 46.5,
+    "p95 ms": 52.6,
+    "p99 ms": 70.9,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "GET /auth/me (auth + DB)",
+    "users": 100,
+    "requests": 11339,
+    "req/sec": 1134,
+    "avg ms": 89.4,
+    "p95 ms": 107.4,
+    "p99 ms": 141.2,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "GET /api/interview/:id (auth + authorize + DB)",
+    "users": 50,
+    "requests": 7292,
+    "req/sec": 729,
+    "avg ms": 68.6,
+    "p95 ms": 92.8,
+    "p99 ms": 125.9,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "GET /api/interview/:id (auth + authorize + DB)",
+    "users": 100,
+    "requests": 7202,
+    "req/sec": 720,
+    "avg ms": 140.8,
+    "p95 ms": 173.1,
+    "p99 ms": 280.3,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "POST /auth/login (bcrypt)",
+    "users": 50,
+    "requests": 560,
+    "req/sec": 56,
+    "avg ms": 860.9,
+    "p95 ms": 914.7,
+    "p99 ms": 961.2,
+    "success %": 100,
+    "error %": 0
+  },
+  {
+    "scenario": "POST /auth/login (bcrypt)",
+    "users": 100,
+    "requests": 518,
+    "req/sec": 52,
+    "avg ms": 1762.6,
+    "p95 ms": 2164.1,
+    "p99 ms": 2522.7,
+    "success %": 100,
+    "error %": 0
+  }
+]
