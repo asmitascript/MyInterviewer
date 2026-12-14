@@ -361,13 +361,121 @@ cd MyInterviewer
 
 ---
 
-# Testing & Performance – MyInterviewer
+## Testing and Performance
 
-- Achieved **78.32% statement coverage** and **79.06% line coverage** across backend tests using Jest.
-- Implemented **68 automated tests across 8 test suites**, with all tests passing.
-- Conducted load testing with up to **100 concurrent virtual users**, recording 100% request success and 0% errors across tested scenarios.
-- Achieved **173.1 ms P95 latency** for authenticated interview retrieval at 100 concurrent users.
-- Evaluated API performance across authentication, database operations and password hashing.
+### Test suite
+
+Run with `npm test` (on Windows PowerShell: `npm.cmd test`).
+
+Latest full run: **11 test suites, 106 tests, all passing** (about 20 s).
+
+[keep the suite table as is]
+
+### Coverage
+
+Measured on the full 106-test run.
+
+| Statements | Branches | Functions | Lines |
+|---|---|---|---|
+| 92.26% | 73.55% | 97.91% | 92.18% |
+
+Coverage started at 67.79% with 48 tests. Branch coverage is lower on purpose: the remaining gaps are mostly error handlers.
+
+| Area | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| `app.js` | 100% | 100% | 100% | 100% |
+| Controllers | 87.56% | 73.46% | 100% | 87.36% |
+| Middlewares | 97.43% | 100% | 100% | 97.43% |
+| Models | 100% | 100% | 100% | 100% |
+| Routes | 100% | 100% | 100% | 100% |
+| Utils | 100% | 66.66% | 100% | 100% |
+| Prompts | 88.88% | 33.33% | 80% | 88.88% |
+| Validations | 100% | 100% | 100% | 100% |
+
+The lowest-covered file is `interviewController.js` (81.81% statements, 65.27% branches), mostly error-handling paths.
+
+### Load test
+
+Local run, 10 s per run, about 171k requests in total, 0% errors.
+
+| Route | 50 users | 100 users |
+|---|---|---|
+| Health | 6,520 req/s, P95 11 ms, P99 13 ms | 7,140 req/s, P95 16 ms, P99 17 ms |
+| `GET /auth/me` | 1,099 req/s, P95 53 ms, P99 71 ms | 1,173 req/s, P95 96 ms, P99 105 ms |
+| `GET /api/interview/:id` | 563 req/s, P95 102 ms, P99 115 ms | 547 req/s, P95 204 ms, P99 268 ms |
+| `POST /auth/login` | 56 req/s, P95 911 ms, P99 982 ms | 51 req/s, P95 2,161 ms, P99 2,513 ms |
+
+Login is the slowest route because of bcrypt password hashing.
+
+### Optimization
+
+A redundant database query was removed from the interview route.
+
+| Metric at 100 users | Before | After |
+|---|---|---|
+| Requests/sec | 547 | 720 (+32%) |
+| Avg latency | 184.5 ms | 140.8 ms (-24%) |
+| P95 | 204.4 ms | 173.1 ms (-15%) |
+| P99 | 268.3 ms | 280.3 ms (no gain, within noise) |
+
+### Stress test
+
+15 s per run. Each cell shows success rate and P95 latency.
+
+| Route | 150 users | 200 users | 300 users |
+|---|---|---|---|
+| Health | 100%, P95 35 ms | 100%, P95 34 ms | 99.86%, P95 137 ms |
+| `GET /auth/me` | 100%, P95 232 ms | 100%, P95 268 ms | 99.09%, P95 865 ms |
+| `GET /api/interview/:id` | 100%, P95 303 ms | 100%, P95 399 ms | 98.6%, P95 1,458 ms |
+| `POST /auth/login` | 100%, P95 2.7 s | 100%, P95 3.9 s | 80.67%, P95 13.9 s |
+
+There were 0 errors on every route up to 200 users. Login failed first, and 300 users is the breaking point. The load generator shared the machine with the server, so this likely understates real capacity.
+
+### CPU and memory
+
+100 users, Node process only.
+
+| Phase | Avg CPU | Peak RSS |
+|---|---|---|
+| Idle | 0% | 121 MB |
+| `GET /auth/me` | 114% | 287 MB |
+| `GET /api/interview/:id` | 111% | 339 MB |
+| `POST /auth/login` | 413% | 346 MB |
+
+Read routes saturate a single thread. Login uses about 4 cores through bcrypt's thread pool.
+
+### Soak test
+
+The valid portion is the first 29 minutes. Minutes 30 and 31 were discarded because the machine went to sleep.
+
+| Metric | Result |
+|---|---|
+| Requests | about 518,000 at a steady ~300 req/s |
+| Errors | 0% in every minute |
+| Heap | flat at 36 to 39 MB |
+| RSS | 250 to 341 MB, no steady climb |
+| P95 latency | 145 ms in minute 1, then 27 to 78 ms |
+
+No memory leak was observed over the run.
+
+### Security tests
+
+18 tests, all passing:
+
+- Forged, tampered and `alg: none` tokens are rejected.
+- NoSQL injection and mass assignment (`role`, `isAdmin`, `userId`) are blocked.
+- Cookies are HttpOnly and SameSite=Strict, and Secure in production.
+- CORS blocks unknown origins.
+- Oversized or malformed request bodies are refused.
+
+### Known limitations
+
+- The interview ends after a hardcoded 3 questions. `maxQuestions: 10` is never used.
+- Pause and resume return inconsistent status codes for completed interviews (200 vs 400).
+- A copied token still works after logout, because JWTs are stateless.
+- There is no rate limiting, so login accepts unlimited attempts.
+- The app has no roles, so no role restrictions were tested.
+- All performance numbers come from a local run with an in-memory database and the Gemini routes excluded. They are not production numbers.
 
 ---
 
