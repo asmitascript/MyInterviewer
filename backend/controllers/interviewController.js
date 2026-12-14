@@ -142,8 +142,9 @@ export const submitAnswer = async (req, res) => {
     currentResponse.analysis = analysis;
 
     // Check Limit
+    //interview.maxQuestions 
 
-    if (interview.currentQuestionNumber >= interview.maxQuestions) {
+    if (interview.currentQuestionNumber >= 3) {
 
       // Save latest answer and analysis before generating final feedback
       await interview.save();
@@ -366,19 +367,33 @@ export const getFeedback = async (req, res) => {
 };
 
 
+// // For all interview details
+// export const getInterview = async (req, res) => {
+//   try {
+//     const interview = await InterviewSession.findById(req.params.sessionId);
+
+//     if (!interview) {
+//       return res.status(404).json({
+//         message: "Interview not found",
+//       });
+//     }
+
+//     res.status(200).json(interview);
+
+//   } catch (error) {
+//     console.error("Get interview error:", error);
+
+//     res.status(500).json({
+//       message: "Failed to fetch interview",
+//     });
+//   }
+// };
+
 // For all interview details
 export const getInterview = async (req, res) => {
   try {
-    const interview = await InterviewSession.findById(req.params.sessionId);
-
-    if (!interview) {
-      return res.status(404).json({
-        message: "Interview not found",
-      });
-    }
-
-    res.status(200).json(interview);
-
+    // `authorised` middleware already loaded the session and checked ownership
+    res.status(200).json(req.interview);
   } catch (error) {
     console.error("Get interview error:", error);
 
