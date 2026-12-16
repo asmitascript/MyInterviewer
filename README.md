@@ -306,7 +306,7 @@ cd MyInterviewer
 ---
 
 
-# 📌 Current Development Status
+# Current Development Status
 
 ### Implemented
 
@@ -346,11 +346,11 @@ cd MyInterviewer
 * [ ] Voice-based interview interaction
 * [ ] Duration based interview sessions
 * [ ] User settings
+* [ ] Email verification
+* [ ] Password reset
 
 ### Planned
 
-* [ ] Email verification
-* [ ] Password reset
 * [ ] More advanced performance analytics
 * [ ] Personalized preparation recommendations
 * [ ] Interview performance trends
@@ -446,7 +446,7 @@ Read routes saturate a single thread. Login uses about 4 cores through bcrypt's 
 
 ### Soak test
 
-The valid portion is the first 29 minutes. Minutes 30 and 31 were discarded because the machine went to sleep.
+The valid portion is the first 30 minutes.
 
 | Metric | Result |
 |---|---|

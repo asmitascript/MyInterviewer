@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/interview";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/interview`;
 
 export async function startInterview(data) {
   const response = await fetch(`${API_URL}/start`, {

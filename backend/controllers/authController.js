@@ -101,9 +101,9 @@ export const loginUser = async(req, res) =>{
 export const logoutUser = async (req, res) => {
   try {
     res.clearCookie("token", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "none",
     });
 
     return res.status(200).json({
