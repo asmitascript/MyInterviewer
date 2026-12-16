@@ -15,10 +15,6 @@ function ProgressCard({ order, title, description }) {
           {description}
         </p>
       </div>
-      <div className="arrow">
-        arrow
-
-      </div>
     </>
   );
 }
